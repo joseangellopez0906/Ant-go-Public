@@ -1,0 +1,328 @@
+/* App layout */
+.app {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(1200px 600px at 50% 0%, #1d2a5a 0%, #0b1020 55%, #070a14 100%);
+}
+
+/* Menu */
+.menu {
+  width: min(900px, 92vw);
+  display: grid;
+  place-items: center;
+}
+
+.menu-card {
+  width: min(560px, 92vw);
+  padding: 22px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  color: #e6eaf5;
+}
+
+.menu-title {
+  margin: 0 0 4px;
+  font-size: 34px;
+  letter-spacing: 0.4px;
+}
+
+.menu-subtitle {
+  margin: 0 0 14px;
+  opacity: 0.88;
+}
+
+.menu-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.char-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.18);
+  color: #eef2ff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.char-btn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.char-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--char);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+}
+
+.menu-hint {
+  margin: 12px 0 0;
+  opacity: 0.85;
+  font-size: 13px;
+}
+
+/* Stage */
+.stage-wrap {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.game {
+  position: relative;
+  width: min(980px, 100vw);
+  height: min(360px, 62vh);
+  border-radius: 18px;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+
+  /* background layers: earthy/natural theme - soil and sky */
+  background:
+    radial-gradient(1200px 400px at 50% 0%, rgba(139, 90, 43, 0.15) 0%, rgba(139, 90, 43, 0) 60%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 53, 15, 0.08) 0px,
+      rgba(120, 53, 15, 0.08) 80px,
+      rgba(154, 52, 18, 0.04) 120px,
+      rgba(154, 52, 18, 0.04) 200px
+    ),
+    linear-gradient(#fef3c7 0%, #fde68a 25%, #fbbf24 50%, #d97706 75%, #92400e 100%);
+  background-size: auto, 480px 140px, auto;
+  background-position:
+    0 0,
+    var(--cloudx) 45px,
+    0 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+}
+
+.ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 53, 15, 0.4) 0px,
+      rgba(120, 53, 15, 0.4) 50px,
+      rgba(154, 52, 18, 0.5) 80px,
+      rgba(154, 52, 18, 0.5) 130px
+    ),
+    linear-gradient(to bottom, rgba(180, 83, 9, 0.3) 0%, rgba(120, 53, 15, 0.6) 100%);
+  background-position: var(--bgx) 0, 0 0;
+  border-top: 3px solid rgba(120, 53, 15, 0.9);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Game Title */
+.game-title {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  font-weight: 900;
+  color: #0b1020;
+  text-shadow: 
+    2px 2px 0 rgba(255, 255, 255, 0.8),
+    4px 4px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: 2px;
+  z-index: 4;
+  pointer-events: none;
+  font-family: 'Arial Black', Arial, sans-serif;
+}
+
+@media (max-width: 600px) {
+  .game-title {
+    font-size: 24px;
+    top: 8px;
+  }
+}
+
+/* HUD */
+.hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  z-index: 4;
+  pointer-events: none;
+  padding-top: 50px;
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.hud-btn {
+  pointer-events: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.16);
+  color: #0b1020;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.hud-btn:hover {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.score,
+.best {
+  color: #0b1020;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 6px 10px;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.score-label {
+  opacity: 0.75;
+  margin-right: 6px;
+}
+
+/* Entities */
+.player {
+  position: absolute;
+  left: 72px;
+  width: 40px;
+  height: 32px;
+  z-index: 3;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+.player.dead {
+  opacity: 0.85;
+  transform: rotate(-12deg);
+  transform-origin: 30% 80%;
+}
+
+.obstacle {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: end start;
+}
+
+.obstacle svg {
+  display: block;
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(3, 6, 23, 0.35);
+  z-index: 5;
+}
+
+.overlay.hint {
+  background: rgba(3, 6, 23, 0.18);
+}
+
+.panel {
+  width: min(520px, 92vw);
+  border-radius: 18px;
+  padding: 16px 14px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  color: #eef2ff;
+  text-align: center;
+}
+
+.panel-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.panel-text {
+  opacity: 0.95;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.panel-actions button {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.2);
+  color: #eef2ff;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.panel-actions button.primary {
+  background: rgba(59, 130, 246, 0.36);
+  border-color: rgba(59, 130, 246, 0.55);
+}
+
+.panel-hint {
+  margin-top: 10px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* Mobile touch button */
+.touch-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 10px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.touch-btn {
+  pointer-events: auto;
+  border-radius: 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.18);
+  color: #0b1020;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .touch-bar {
+    display: none;
+  }
+}
+
+
