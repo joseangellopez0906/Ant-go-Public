@@ -2,6 +2,8 @@
 
 Un juego de plataformas estilo "runner" desarrollado con React, donde controlas una hormiga que debe esquivar piedras y escarabajos mientras corre por un terreno natural.
 
+Link de Prueba: https://ant-go.vercel.app/
+
 ## 🎮 Características
 
 - **Física realista**: Sistema de gravedad y salto con velocidad vertical
